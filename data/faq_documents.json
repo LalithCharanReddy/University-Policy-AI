@@ -1,0 +1,43 @@
+
+[
+  {
+    "id": "P001",
+    "title": "Attendance Policy",
+    "content": "Students must maintain at least 75 percent attendance in each course to be eligible for regular semester examinations."
+  },
+  {
+    "id": "P002",
+    "title": "Leave Policy",
+    "content": "Students requesting leave must submit a leave application to the appropriate academic authority for approval."
+  },
+  {
+    "id": "P003",
+    "title": "Examination Policy",
+    "content": "Students must carry their valid university identity card to the examination hall."
+  },
+  {
+    "id": "P004",
+    "title": "Library Policy",
+    "content": "Students can borrow library books using their valid university identity card. Borrowed books must be returned by the due date."
+  },
+  {
+    "id": "P005",
+    "title": "Late Submission Policy",
+    "content": "Assignment submission deadlines are determined by the respective course instructor. Students should follow the deadline communicated for each course."
+  },
+  {
+    "id": "P006",
+    "title": "Hostel Policy",
+    "content": "Students residing in university hostels must follow the hostel rules and register their overnight leave with the hostel administration."
+  },
+  {
+    "id": "P007",
+    "title": "Academic Advising",
+    "content": "Students may contact their assigned academic advisor for guidance regarding course selection and academic progress."
+  },
+  {
+    "id": "P008",
+    "title": "Fee Payment",
+    "content": "Students must pay their applicable academic fees according to the payment schedule communicated by the university."
+  }
+]

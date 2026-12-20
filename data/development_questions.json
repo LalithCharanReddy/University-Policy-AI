@@ -1,0 +1,35 @@
+
+[
+  {
+    "question": "What percentage of attendance is required?",
+    "answerable": true
+  },
+  {
+    "question": "How do students apply for leave?",
+    "answerable": true
+  },
+  {
+    "question": "How can students borrow library books?",
+    "answerable": true
+  },
+  {
+    "question": "What must students carry to the examination hall?",
+    "answerable": true
+  },
+  {
+    "question": "What is the scholarship renewal deadline?",
+    "answerable": false
+  },
+  {
+    "question": "What is the cafeteria meal schedule?",
+    "answerable": false
+  },
+  {
+    "question": "What is the hostel attendance percentage?",
+    "answerable": false
+  },
+  {
+    "question": "How much scholarship money will each student receive?",
+    "answerable": false
+  }
+]
