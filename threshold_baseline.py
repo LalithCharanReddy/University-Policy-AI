@@ -110,7 +110,7 @@ while True:
 
     print("\nSimilarity Score:", round(score, 4))
 
-    if score >= best_threshold:
+    if document is not None and score >= best_threshold:
         print("Decision: ANSWER")
         print("Retrieved Policy:", document["title"])
         print("Policy ID:", document["id"])
@@ -119,4 +119,7 @@ while True:
 
     else:
         print("Decision: ABSTAIN")
-        print("Reason: Retrieval score is below the threshold.")
+        if document is None:
+            print("Reason: No matching policy was retrieved.")
+        else:
+            print("Reason: Retrieval score is below the threshold.")

@@ -55,6 +55,7 @@ University-Policy-AI/
 |-- data/
 |   |-- faq_documents.json
 |   |-- development_questions.json
+|   |-- evaluation_cases.json
 |
 |-- src/
 |   |-- retriever.py
@@ -62,8 +63,13 @@ University-Policy-AI/
 |
 |-- tests/
 |   |-- test_support_checker.py
+|   |-- test_project.py
 |
 |-- results/
+|   |-- evaluation_results.json
+|   |-- evaluation_summary.md
+|   |-- corrected_source_audit.md
+|   |-- selected_support_cutoff.txt
 |   |-- initial_test_results.md
 |   |-- threshold_experiment.md
 |   |-- approach_c_experiment.md
@@ -71,11 +77,15 @@ University-Policy-AI/
 |
 |-- docs/
 |   |-- architecture.md
+|   |-- human_evaluation_rubric.md
 |   |-- project_diary.md
+|   |-- submission_status_23_dec.md
 |
 |-- main.py
 |-- threshold_baseline.py
 |-- approach_c_baseline.py
+|-- evaluate_all.py
+|-- select_support_cutoff.py
 |-- check_development.py
 |-- README.md
 |-- requirements.txt
@@ -117,19 +127,39 @@ python approach_c_baseline.py
 python check_development.py
 ```
 
+**Select the Approach C support cutoff using development data:**
+
+```bash
+python select_support_cutoff.py
+```
+
+Run this after selecting the retrieval threshold.
+
+**Run the shared non-interactive evaluation of Approaches A, B and C:**
+
+```bash
+python evaluate_all.py
+```
+
+This reads the annotated diagnostic cases from `data/evaluation_cases.json` and saves per-case results and metric definitions to `results/evaluation_results.json`. The diagnostic set must not be used to tune the threshold or support-checker cutoff. `answer_coverage` is answered cases divided by all cases; `answerable_question_coverage` is answered answerable cases divided by all answerable cases.
+
+**Run automated tests (Python standard library only):**
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ### 7. Initial Experimental Observations
 
 The initial dataset contains eight synthetic university policy documents.
 
-The always-answer baseline retrieved and returned policy content for the example questions without applying an abstention decision.
+The always-answer baseline returns the top retrieved policy paragraph whenever a document is retrieved. It abstains when retrieval returns no document, such as a zero-overlap query.
 
-The threshold-only approach selected a threshold of 0.4837 using eight synthetic development questions.
+The threshold-only approach selected a threshold of approximately 0.4837 using eight synthetic development questions. The Approach C lexical support cutoff was separately selected as 0.5 using the same development set.
 
-The reported development balanced accuracy was 0.875 (87.5%). This is a development-set result because the same dataset was used for threshold selection. It should not be treated as independent test performance.
+The retrieval threshold selection reported development balanced accuracy of 0.875 (87.5%). The support-cutoff selection reported 1.0 balanced accuracy on the same eight-question development sample. Both are development-set results on a very small sample and should not be treated as independent test performance.
 
-One unsupported question about hostel attendance received a similarity score of 0.5069 and passed the threshold-only decision.
-
-However, the support-checking approach identified insufficient matching evidence and abstained on that question.
+One unsupported question about hostel attendance received a similarity score of 0.5069 and passed the threshold-only decision. The support checker then abstained because its observed lexical coverage was 0.3333, below the selected 0.5 cutoff.
 
 These observations are based on preliminary synthetic experiments and should not be interpreted as final performance results.
 
@@ -137,11 +167,12 @@ These observations are based on preliminary synthetic experiments and should not
 
 - The dataset is small and synthetic.
 - TF-IDF-style retrieval mainly depends on lexical similarity.
-- The support checker uses simple lexical coverage rules.
+- The support checker uses simple lexical coverage rules and a cutoff selected using the development questions only.
 - The support checker does not establish full semantic entailment between a question, answer and its evidence.
 - Negative wording and changes in question meaning can cause incorrect support decisions.
 - Ambiguous questions need more careful handling.
-- A separate held-out test evaluation is still required.
+- A larger, separately frozen held-out test evaluation is still required.
+- The automated answer-correctness proxy is based on evidence-span inclusion and does not replace human semantic evaluation.
 
 ### 9. Future Work
 
@@ -157,6 +188,6 @@ These observations are based on preliminary synthetic experiments and should not
 
 The initial retrieval system and three answering approaches have been implemented and tested using selected synthetic examples.
 
-Initial experiments show that adding a support checker can help identify some unsupported questions that pass the retrieval threshold.
+The ten-case diagnostic evaluation currently shows a trade-off: Approach C had zero unsupported answers among four unanswerable cases, but answered only two of six answerable cases. Overall answer coverage (answers divided by all ten cases) is reported separately from answerable-question coverage (answers divided by six answerable cases). Approach B had higher answerability decision accuracy on this small set. These diagnostic results are preliminary and are not final research performance.
 
 Further evaluation, documentation and improvements are in progress.

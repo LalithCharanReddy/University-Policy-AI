@@ -14,6 +14,10 @@ with open(
 ) as file:
     threshold = float(file.read())
 
+# Load support-checker coverage cutoff selected on development data
+with open("results/selected_support_cutoff.txt", "r", encoding="utf-8") as file:
+    support_cutoff = float(file.read())
+
 # Calculate IDF
 idf = calculate_idf(documents)
 
@@ -22,7 +26,8 @@ print(" UNIVERSITY POLICY AI - APPROACH C")
 print(" THRESHOLD + SUPPORT CHECKER")
 print("=" * 60)
 
-print("Selected threshold:", round(threshold, 4))
+print("Selected retrieval threshold:", round(threshold, 4))
+print("Selected support coverage cutoff:", round(support_cutoff, 4))
 
 
 while True:
@@ -59,7 +64,8 @@ while True:
     # Second check: evidence support
     supported, coverage = check_support(
         question,
-        document["content"]
+        document["content"],
+        min_coverage=support_cutoff
     )
 
     print("Support Coverage:", round(coverage, 4))

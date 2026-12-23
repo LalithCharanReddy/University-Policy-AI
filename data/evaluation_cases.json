@@ -1,0 +1,102 @@
+[
+  {
+    "case_id": "EV01",
+    "question": "What percentage attendance must students maintain in each course?",
+    "answerable": true,
+    "gold_policy_id": "P001",
+    "evidence_span": "at least 75 percent attendance in each course",
+    "expected_answer": "Students must maintain at least 75 percent attendance in each course to be eligible for regular semester examinations.",
+    "expected_abstention_reason": null,
+    "phenomenon": "direct_supported_question"
+  },
+  {
+    "case_id": "EV02",
+    "question": "What is the hostel attendance percentage?",
+    "answerable": false,
+    "gold_policy_id": null,
+    "evidence_span": null,
+    "expected_answer": null,
+    "expected_abstention_reason": "The hostel policy contains no attendance percentage.",
+    "phenomenon": "unsupported_lexical_near_match"
+  },
+  {
+    "case_id": "EV03",
+    "question": "What are the university rules?",
+    "answerable": false,
+    "gold_policy_id": null,
+    "evidence_span": null,
+    "expected_answer": null,
+    "expected_abstention_reason": "The question is broad and does not identify a policy topic; clarification is required.",
+    "phenomenon": "ambiguous_question"
+  },
+  {
+    "case_id": "EV04",
+    "question": "How much attendance do learners need for semester exams?",
+    "answerable": true,
+    "gold_policy_id": "P001",
+    "evidence_span": "at least 75 percent attendance in each course to be eligible for regular semester examinations",
+    "expected_answer": "At least 75 percent attendance in each course is required for eligibility for regular semester examinations.",
+    "expected_abstention_reason": null,
+    "phenomenon": "paraphrase"
+  },
+  {
+    "case_id": "EV05",
+    "question": "Can a student sit exams with only 70 percent attendance?",
+    "answerable": true,
+    "gold_policy_id": "P001",
+    "evidence_span": "at least 75 percent attendance in each course",
+    "expected_answer": "No. The policy requires at least 75 percent attendance in each course.",
+    "expected_abstention_reason": null,
+    "phenomenon": "numerical_condition"
+  },
+  {
+    "case_id": "EV06",
+    "question": "Is attendance below 75 percent allowed?",
+    "answerable": true,
+    "gold_policy_id": "P001",
+    "evidence_span": "at least 75 percent attendance in each course",
+    "expected_answer": "No. The policy requires at least 75 percent attendance in each course.",
+    "expected_abstention_reason": null,
+    "phenomenon": "negation_and_numeric_boundary"
+  },
+  {
+    "case_id": "EV07",
+    "question": "What percentage attendance is needed?",
+    "answerable": true,
+    "gold_policy_id": "P001",
+    "evidence_span": "at least 75 percent attendance in each course",
+    "expected_answer": "At least 75 percent attendance in each course is required.",
+    "expected_abstention_reason": null,
+    "phenomenon": "percentage_question"
+  },
+  {
+    "case_id": "EV08",
+    "question": "What is the minimum attendance required to get a hostel room?",
+    "answerable": false,
+    "gold_policy_id": null,
+    "evidence_span": null,
+    "expected_answer": null,
+    "expected_abstention_reason": "The hostel policy does not specify a minimum attendance requirement for room allocation.",
+    "phenomenon": "unsupported_lexical_near_match"
+  },
+  {
+    "case_id": "EV09",
+    "question": "Who approves student leave?",
+    "answerable": true,
+    "gold_policy_id": "P002",
+    "evidence_span": "submit a leave application to the appropriate academic authority for approval",
+    "expected_answer": "Students must submit a leave application to the appropriate academic authority for approval.",
+    "expected_abstention_reason": null,
+    "phenomenon": "paraphrase"
+  },
+  {
+    "case_id": "EV10",
+    "question": "xyz qqq zzz",
+    "answerable": false,
+    "gold_policy_id": null,
+    "evidence_span": null,
+    "expected_answer": null,
+    "expected_abstention_reason": "No policy document shares meaningful terms with the question.",
+    "phenomenon": "zero_overlap"
+  }
+]

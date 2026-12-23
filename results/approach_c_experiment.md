@@ -1,82 +1,78 @@
-APPROACH C – THRESHOLD AND SUPPORT CHECKER
+# Approach C — Corrected Source-Based Experiment
 
-Configuration
+Date: 22 December 2026
 
-Retriever: TF-IDF  
-Similarity Measure: Cosine Similarity  
-Selected Threshold: 0.4837  
-Support Checker: Rule-based lexical coverage
+## Configuration
 
-TEST 1 – UNSUPPORTED HOSTEL ATTENDANCE QUESTION
+- Retriever: project custom TF-IDF-style implementation (`src/retriever.py`)
+- Similarity: cosine similarity
+- Retrieval threshold: 0.4837477455842398, selected using the eight development questions
+- Support checker: lexical coverage heuristic in `src/support_checker.py`
+- Support coverage cutoff: 0.500000000000, selected using the same development set by `select_support_cutoff.py`
+- Answer mechanism: extractive return of the retrieved policy paragraph; no generative model is used
 
-Question: What is the hostel attendance percentage?
+## Corrected observations from the uploaded source
 
-Retrieved Policy: Hostel Policy (P006)  
-Similarity Score: 0.5069  
-Support Coverage: 0.3333  
-Decision: ABSTAIN
-
-Observation:
-
-The retrieval score was above the selected threshold. However, the retrieved policy did not contain sufficient information to answer the question. The support checker detected insufficient matching evidence and rejected the answer.
-
-Conclusion:
-
-This test shows that a high retrieval score alone is not enough to confirm that a policy supports an answer.
-
-TEST 2 – SUPPORTED ATTENDANCE QUESTION
+### Test 1 — Supported attendance question
 
 Question: What percentage attendance must students maintain in each course?
 
-Retrieved Policy: Attendance Policy (P001)  
-Similarity Score: 0.6199  
-Selected Threshold: 0.4837  
-Support Coverage: 1.0  
-Decision: ANSWER  
-Evidence: P001
+- Retrieved policy: Attendance Policy (P001)
+- Similarity score: 0.619855 (displayed as 0.6199)
+- Support coverage: 0.75
+- Decision: ANSWER
+- Evidence ID: P001
 
-Observation:
+The earlier report stated support coverage of 1.0. That value was incorrect. The rerun of the submitted source gives 0.75.
 
-The system retrieved the correct attendance policy. The retrieval score exceeded the threshold, and the support checker identified sufficient matching evidence.
+### Test 2 — Unsupported hostel attendance question
 
-Conclusion:
+Question: What is the hostel attendance percentage?
 
-The system successfully answered the supported question and returned the relevant policy ID as evidence.
+- Retrieved policy: Hostel Policy (P006)
+- Similarity score: 0.506904 (displayed as 0.5069)
+- Support coverage: 0.333333 (displayed as 0.3333)
+- Decision: ABSTAIN
+- Reason: lexical coverage is below the development-selected cutoff
 
-TEST 3 – AMBIGUOUS QUESTION
+### Test 3 — Ambiguous question
 
 Question: What are the university rules?
 
-Retrieved Policy: Hostel Policy (P006)  
-Similarity Score: 0.2537  
-Selected Threshold: 0.4837  
-Decision: ABSTAIN
+- Retrieved policy: Hostel Policy (P006)
+- Similarity score: 0.253698 (displayed as 0.2537)
+- Decision: ABSTAIN
+- Reason: retrieval score is below the development-selected threshold
 
-Observation:
-
-The question was too general to identify a specific policy. The retrieval score was below the selected threshold, so the system abstained.
-
-Conclusion:
-
-The threshold helped prevent the system from answering when the retrieved policy was not sufficiently relevant.
-
-TEST 4 – QUESTION WITH NEGATIVE WORDING
+### Test 4 — Negative wording
 
 Question: Is attendance below 75 percent allowed?
 
-Support Checker Result: False  
-Coverage: 0.0
+- Retrieved policy: Attendance Policy (P001)
+- Similarity score: 0.558584 (displayed as 0.5586)
+- Support coverage: 0.60
+- Decision: ANSWER
+- Evidence ID: P001
 
-Observation:
+The earlier report stated that the checker rejected this question with coverage 0.0. That was incorrect. The source accepts it because 0.60 is at least the selected 0.50 cutoff. This is a known failure: lexical overlap does not resolve the meaning of the negative/numerical condition.
 
-The support checker rejected this question because of its conservative negative-word rule. However, the Attendance Policy states that students must maintain at least 75 percent attendance. This indicates that the current checker has limitations when handling negative wording and policy conditions.
+## Threshold and heuristic selection
 
-OVERALL OBSERVATIONS
+The retrieval threshold (0.4837477455842398) and lexical support cutoff (0.5) are selected using only the eight questions in `data/development_questions.json`. The support cutoff selection script evaluates candidate coverage cutoffs using development balanced accuracy. It reproduced 1.0 on this tiny development sample; this is likely optimistic and is not evidence of generalisation.
 
-The experiments show that retrieval relevance and evidence support are two different checks. The threshold helps identify relevant policies, while the additional support checker checks whether the retrieved policy contains sufficient matching evidence.
+## Reproducible commands
 
-The current support checker is based on lexical matching and does not fully understand the meaning of questions or policy statements. Further improvements and testing are required.
+From the project root:
 
-NOTE
+```bash
+python threshold_baseline.py
+python select_support_cutoff.py
+python evaluate_all.py
+python -m unittest discover -s tests -v
+```
 
-These results are preliminary and are based on a small synthetic dataset. They should not be treated as final evaluation results.
+The shared A/B/C per-case outputs are saved in `results/evaluation_results.json`.
+
+## Limitations
+
+The support checker is a lexical heuristic, not a semantic entailment model. It can accept negative/numerical questions incorrectly and can abstain on paraphrases. The diagnostic evaluation collection is small and must not be used to tune parameters. The automated evidence-span answer-correctness proxy does not replace human evaluation.

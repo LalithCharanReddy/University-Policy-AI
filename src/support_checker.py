@@ -24,7 +24,7 @@ def normalize_words(text):
     return normalized
 
 
-def check_support(question, policy_content):
+def check_support(question, policy_content, min_coverage=0.5):
     question_words = set(normalize_words(question))
     policy_words = set(normalize_words(policy_content))
 
@@ -52,6 +52,6 @@ def check_support(question, policy_content):
         return False, coverage
 
     # Require at least half of important question terms
-    supported = coverage >= 0.5
+    supported = coverage >= min_coverage
 
     return supported, coverage
